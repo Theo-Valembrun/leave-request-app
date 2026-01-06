@@ -314,6 +314,20 @@ Contributions are welcome! Please read our contributing guidelines before submit
 
 ---
 
+## 🤖 AI Disclosure
+
+This project was developed with the assistance of **GitHub Copilot** (powered by Claude), an AI pair programming tool. The AI assisted with:
+
+- Code generation and architecture decisions
+- Writing boilerplate and repetitive code patterns
+- Debugging and troubleshooting
+- Documentation and README creation
+- Best practices and code optimization suggestions
+
+All AI-generated code was reviewed, tested, and validated by the human developer. The project concept, business logic, and final implementation decisions remain the responsibility of the author.
+
+---
+
 <div align="center">
 
 **Built with ❤️ for Haiti 🇭🇹**
