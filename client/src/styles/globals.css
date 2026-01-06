@@ -1,0 +1,445 @@
+/* ============================================================================
+   GLOBAL STYLES - Leave Management Application
+   Dark/Light Mode Support with Tailwind CSS
+   ============================================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   BASE STYLES
+   ============================================================================ */
+
+@layer base {
+  /* Root variables for easy theming */
+  :root {
+    /* Light mode (default) */
+    --color-bg-primary: 255 255 255;
+    --color-bg-secondary: 249 250 251;
+    --color-bg-tertiary: 243 244 246;
+    --color-text-primary: 17 24 39;
+    --color-text-secondary: 107 114 128;
+    --color-border: 229 231 235;
+    
+    /* Brand colors */
+    --color-primary: 37 99 235;
+    --color-secondary: 220 38 38;
+    
+    /* Scrollbar */
+    --scrollbar-thumb: #d1d5db;
+    --scrollbar-track: #f3f4f6;
+  }
+  
+  /* Dark mode variables */
+  .dark {
+    --color-bg-primary: 17 24 39;
+    --color-bg-secondary: 31 41 55;
+    --color-bg-tertiary: 55 65 81;
+    --color-text-primary: 249 250 251;
+    --color-text-secondary: 156 163 175;
+    --color-border: 75 85 99;
+    
+    --scrollbar-thumb: #4b5563;
+    --scrollbar-track: #1f2937;
+  }
+  
+  /* HTML & Body */
+  html {
+    @apply antialiased;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100;
+    @apply transition-colors duration-200;
+  }
+  
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+  
+  h1 {
+    @apply text-3xl lg:text-4xl;
+  }
+  
+  h2 {
+    @apply text-2xl lg:text-3xl;
+  }
+  
+  h3 {
+    @apply text-xl lg:text-2xl;
+  }
+  
+  h4 {
+    @apply text-lg lg:text-xl;
+  }
+  
+  /* Focus styles */
+  *:focus {
+    @apply outline-none;
+  }
+  
+  *:focus-visible {
+    @apply ring-2 ring-primary-500 ring-offset-2 dark:ring-offset-gray-900;
+  }
+  
+  /* Selection */
+  ::selection {
+    @apply bg-primary-500 text-white;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+  }
+  
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+  }
+}
+
+/* ============================================================================
+   COMPONENT STYLES
+   ============================================================================ */
+
+@layer components {
+  /* ---------------------------------------------------------------------------
+     Cards
+     --------------------------------------------------------------------------- */
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700;
+    @apply transition-shadow duration-200;
+  }
+  
+  .card:hover {
+    @apply shadow-md;
+  }
+  
+  .card-header {
+    @apply px-6 py-4 border-b border-gray-200 dark:border-gray-700;
+  }
+  
+  .card-body {
+    @apply p-6;
+  }
+  
+  .card-footer {
+    @apply px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Buttons
+     --------------------------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium;
+    @apply transition-all duration-200 ease-in-out;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700;
+    @apply focus:ring-primary-500;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-gray-100 text-gray-700 hover:bg-gray-200;
+    @apply dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600;
+    @apply focus:ring-gray-500;
+  }
+  
+  .btn-success {
+    @apply btn bg-success-600 text-white hover:bg-success-700;
+    @apply focus:ring-success-500;
+  }
+  
+  .btn-danger {
+    @apply btn bg-error-600 text-white hover:bg-error-700;
+    @apply focus:ring-error-500;
+  }
+  
+  .btn-outline {
+    @apply btn border-2 border-gray-300 text-gray-700 hover:bg-gray-50;
+    @apply dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-800;
+    @apply focus:ring-gray-500;
+  }
+  
+  .btn-ghost {
+    @apply btn text-gray-600 hover:bg-gray-100;
+    @apply dark:text-gray-300 dark:hover:bg-gray-800;
+  }
+  
+  .btn-sm {
+    @apply text-sm px-3 py-1.5;
+  }
+  
+  .btn-lg {
+    @apply text-lg px-6 py-3;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Form Inputs
+     --------------------------------------------------------------------------- */
+  .form-input {
+    @apply block w-full rounded-lg border border-gray-300 px-4 py-2.5;
+    @apply bg-white text-gray-900;
+    @apply dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100;
+    @apply placeholder-gray-400 dark:placeholder-gray-500;
+    @apply focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20;
+    @apply transition-colors duration-200;
+  }
+  
+  .form-input-error {
+    @apply border-error-500 focus:border-error-500 focus:ring-error-500/20;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+  }
+  
+  .form-helper {
+    @apply mt-1.5 text-sm text-gray-500 dark:text-gray-400;
+  }
+  
+  .form-error {
+    @apply mt-1.5 text-sm text-error-600 dark:text-error-400;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Select
+     --------------------------------------------------------------------------- */
+  .form-select {
+    @apply form-input appearance-none bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-size: 1.25em 1.25em;
+    padding-right: 2.5rem;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Checkbox & Radio
+     --------------------------------------------------------------------------- */
+  .form-checkbox {
+    @apply h-4 w-4 rounded border-gray-300 text-primary-600;
+    @apply dark:border-gray-600 dark:bg-gray-800;
+    @apply focus:ring-primary-500 focus:ring-offset-0;
+  }
+  
+  .form-radio {
+    @apply h-4 w-4 border-gray-300 text-primary-600;
+    @apply dark:border-gray-600 dark:bg-gray-800;
+    @apply focus:ring-primary-500 focus:ring-offset-0;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Badges
+     --------------------------------------------------------------------------- */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-800 dark:bg-primary-900/30 dark:text-primary-400;
+  }
+  
+  .badge-success {
+    @apply badge bg-success-100 text-success-800 dark:bg-success-900/30 dark:text-success-400;
+  }
+  
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-800 dark:bg-warning-900/30 dark:text-warning-400;
+  }
+  
+  .badge-error {
+    @apply badge bg-error-100 text-error-800 dark:bg-error-900/30 dark:text-error-400;
+  }
+  
+  .badge-gray {
+    @apply badge bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Status Badges (for Leave Request Status)
+     --------------------------------------------------------------------------- */
+  .status-draft {
+    @apply badge-gray;
+  }
+  
+  .status-pending-manager {
+    @apply badge-warning;
+  }
+  
+  .status-pending-hr {
+    @apply badge-primary;
+  }
+  
+  .status-approved {
+    @apply badge-success;
+  }
+  
+  .status-rejected-manager,
+  .status-rejected-hr {
+    @apply badge-error;
+  }
+  
+  .status-cancelled {
+    @apply badge-gray;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Tables
+     --------------------------------------------------------------------------- */
+  .table {
+    @apply w-full text-left;
+  }
+  
+  .table thead {
+    @apply bg-gray-50 dark:bg-gray-800/50;
+  }
+  
+  .table th {
+    @apply px-6 py-3 text-xs font-semibold uppercase tracking-wider;
+    @apply text-gray-500 dark:text-gray-400;
+  }
+  
+  .table td {
+    @apply px-6 py-4 whitespace-nowrap;
+  }
+  
+  .table tbody tr {
+    @apply border-b border-gray-200 dark:border-gray-700;
+    @apply hover:bg-gray-50 dark:hover:bg-gray-800/50;
+    @apply transition-colors duration-150;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Sidebar
+     --------------------------------------------------------------------------- */
+  .sidebar {
+    @apply fixed left-0 top-0 h-screen w-64;
+    @apply bg-white dark:bg-gray-800;
+    @apply border-r border-gray-200 dark:border-gray-700;
+    @apply transition-transform duration-300 ease-in-out;
+    @apply z-40;
+  }
+  
+  .sidebar-collapsed {
+    @apply w-20;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 mx-2 rounded-lg;
+    @apply text-gray-700 dark:text-gray-300;
+    @apply hover:bg-gray-100 dark:hover:bg-gray-700;
+    @apply transition-colors duration-150;
+  }
+  
+  .sidebar-item-active {
+    @apply bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Alerts
+     --------------------------------------------------------------------------- */
+  .alert {
+    @apply p-4 rounded-lg flex items-start gap-3;
+  }
+  
+  .alert-info {
+    @apply alert bg-primary-50 text-primary-800 dark:bg-primary-900/30 dark:text-primary-400;
+  }
+  
+  .alert-success {
+    @apply alert bg-success-50 text-success-800 dark:bg-success-900/30 dark:text-success-400;
+  }
+  
+  .alert-warning {
+    @apply alert bg-warning-50 text-warning-800 dark:bg-warning-900/30 dark:text-warning-400;
+  }
+  
+  .alert-error {
+    @apply alert bg-error-50 text-error-800 dark:bg-error-900/30 dark:text-error-400;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Modal / Dialog
+     --------------------------------------------------------------------------- */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50;
+    @apply animate-fade-in;
+  }
+  
+  .modal-content {
+    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-xl;
+    @apply max-h-[90vh] overflow-y-auto;
+    @apply animate-slide-up;
+  }
+  
+  /* ---------------------------------------------------------------------------
+     Loading Spinner
+     --------------------------------------------------------------------------- */
+  .spinner {
+    @apply animate-spin rounded-full border-2 border-gray-300;
+    @apply border-t-primary-600;
+  }
+  
+  .spinner-sm {
+    @apply w-4 h-4;
+  }
+  
+  .spinner-md {
+    @apply w-8 h-8;
+  }
+  
+  .spinner-lg {
+    @apply w-12 h-12;
+  }
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+@layer utilities {
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Glass effect */
+  .glass {
+    @apply bg-white/80 dark:bg-gray-800/80 backdrop-blur-md;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent;
+  }
+}
